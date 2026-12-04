@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>نظام إدارة النتائج</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;padding:20px;text-align:center}
+.box{background:white;padding:20px;border-radius:15px;max-width:600px;margin:auto}
+input,button{padding:10px;margin:5px;width:90%;border-radius:8px;border:1px solid #ccc}
+button{background:#1f883d;color:white;border:none;cursor:pointer}
+table{width:100%;margin-top:15px;border-collapse:collapse}
+th,td{border:1px solid #ddd;padding:8px}
+th{background:#1f883d;color:white}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🎓 نظام إدارة النتائج</h2>
+<input id="name" placeholder="اسم الطالب">
+<input id="subject" placeholder="المادة">
+<input id="grade" type="number" placeholder="الدرجة">
+<button onclick="add()">إضافة نتيجة</button>
+<table>
+<tr><th>الطالب</th><th>المادة</th><th>الدرجة</th><th>التقدير</th></tr>
+<tbody id="list"></tbody>
+</table>
+</div>
+<script>
+function getGrade(g){
+if(g>=90) return "امتياز";
+if(g>=80) return "جيد جدا";
+if(g>=70) return "جيد";
+if(g>=60) return "مقبول";
+return "راسب";
+}
+function add(){
+let n=document.getElementById('name').value;
+let s=document.getElementById('subject').value;
+let g=document.getElementById('grade').value;
+if(!n||!s||!g){alert('اكتب كل البيانات');return;}
+let row=`<tr><td>${n}</td><td>${s}</td><td>${g}</td><td>${getGrade(g)}</td></tr>`;
+document.getElementById('list').innerHTML+=row;
+}
+</script>
+</body>
+</html>
