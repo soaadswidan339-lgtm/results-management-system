@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام إدارة نتائج الطلاب</title>
+<style>
+body{font-family:Arial;background:#f0f2f5;margin:0;padding:15px}
+.container{max-width:800px;margin:auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px #ccc}
+h1{text-align:center;color:#1a73e8}
+input,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{background:#1a73e8;color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer;width:100%;font-size:16px;margin-top:10px}
+button:hover{background:#1557b0}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{border:1px solid #ddd;padding:10px;text-align:center}
+th{background:#1a73e8;color:#fff}
+.success{color:green}.fail{color:red}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🎓 نظام إدارة نتائج الطلاب</h1>
+<p style="text-align:center">سعاد سويدان - نظام الرأفة</p>
+<input id="name" placeholder="اسم الطالب">
+<input id="subject" placeholder="المادة" value="تكنولوجيا المعلومات">
+<input id="grade" type="number" placeholder="الدرجة من 100">
+<label>درجات الرأفة: <span id="rafaVal">0</span></label>
+<input id="rafa" type="range" min="0" max="10" value="0" oninput="document.getElementById('rafaVal').innerText=this.value">
+<button onclick="addStudent()">إضافة الطالب</button>
+<table>
+<thead><tr><th>الاسم</th><th>المادة</th><th>قبل الرأفة</th><th>بعد الرأفة</th><th>النتيجة</th><th>حذف</th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+<p id="empty" style="text-align:center;color:#777">لسه مفيش طلاب، ضيفي أول طالب</p>
+</div>
+<script>
+let students = JSON.parse(localStorage.getItem('students')||'[]');
+function render(){
+ let tb=document.getElementById('list'); tb.innerHTML='';
+ document.getElementById('empty').style.display = students.length? 'none':'block';
+ students.forEach((s,i)=>{
+   let final = Math.min(100, s.grade + s.rafa);
+   let res = final >= 50 ? 'ناجح ✅' : 'راسب ❌';
+   let cls = final >= 50 ? 'success':'fail';
+   tb.innerHTML += `<tr><td>${s.name}</td><td>${s.subject}</td><td>${s.grade}</td><td>${final}</td><td class="${cls}">${res}</td><td><button onclick="del(${i})" style="background:red;padding:5px">حذف</button></td></tr>`;
+ });
+}
+function addStudent(){
+ let name=document.getElementById('name').value.trim();
+ let subject=document.getElementById('subject').value.trim();
+ let grade=parseInt(document.getElementById('grade').value);
+ let rafa=parseInt(document.getElementById('rafa').value);
+ if(!name || isNaN(grade)){alert('اكتبي الاسم والدرجة');return;}
+ students.push({name,subject,grade,rafa});
+ localStorage.setItem('students',JSON.stringify(students));
+ document.getElementById('name').value=''; document.getElementById('grade').value='';
+ render();
+}
+function del(i){students.splice(i,1); localStorage.setItem('students',JSON.stringify(students)); render();}
+render();
+</script>
+</body>
+</html>
